@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>혁신회의 임명장</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --navy:#0817a0; --navy-dark:#06107a; --blue:#0031ff;
+  --ink:#1a1d2b; --sub:#4a5068; --line:#c9cede; --bg:#eef0f6; --card:#fff;
+  --ok:#0a7a3e; --err:#c2161f;
+  --cert-font:'HY궁서B','HY궁서','궁서','궁서체','Gungsuh','GungSeo','ChosunGs',serif;
+}
+@font-face{font-family:'ChosunGs';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGs.woff') format('woff');font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:19px;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:18px 28px}
+header h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px}
+header p{margin:4px 0 0;font-size:18px;opacity:.9}
+main{display:grid;grid-template-columns:minmax(360px,460px) 1fr;gap:28px;max-width:1280px;margin:0 auto;padding:28px}
+.panel{background:var(--card);border-radius:16px;padding:28px;box-shadow:0 2px 10px rgba(10,20,80,.08);align-self:start}
+.field{margin-bottom:24px}
+.field label{display:block;font-weight:700;font-size:21px;margin-bottom:8px}
+.step{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:18px;margin-right:8px;vertical-align:2px}
+.field input,.field select{width:100%;height:60px;font:inherit;font-size:22px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.field select{appearance:auto;cursor:pointer}
+.field input:focus,.field select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(8,23,160,.18)}
+.field input.bad,.field select.bad{border-color:var(--err)}
+.hint{margin:6px 2px 0;font-size:17px;color:var(--sub)}
+.hint b{color:var(--navy)}
+.errmsg{margin:6px 2px 0;font-size:17px;color:var(--err);font-weight:700;display:none}
+.errmsg.on{display:block}
+.row{display:flex;gap:10px}
+.row input{flex:1}
+.small-btn{flex:none;height:60px;padding:0 18px;font:inherit;font-size:19px;font-weight:700;border:2px solid var(--navy);color:var(--navy);background:#fff;border-radius:12px;cursor:pointer}
+.small-btn:hover{background:#f0f2ff}
+.actions{display:grid;gap:12px;margin-top:8px}
+.btn{height:72px;font:inherit;font-size:24px;font-weight:800;border-radius:14px;cursor:pointer;border:0}
+.btn-main{background:var(--navy);color:#fff}
+.btn-main:hover{background:var(--navy-dark)}
+.btn-sub{background:#fff;color:var(--navy);border:3px solid var(--navy)}
+.btn-sub:hover{background:#f0f2ff}
+.btn-reset{height:56px;font-size:19px;background:transparent;color:var(--sub);border:2px dashed var(--line)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn:focus-visible,.small-btn:focus-visible{outline:4px solid #ffb300;outline-offset:3px}
+#status{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:19px;font-weight:700;display:none}
+#status.on{display:block}
+#status.ok{background:#e6f6ec;color:var(--ok)}
+#status.err{background:#fde8e9;color:var(--err)}
+#status.wait{background:#eef0ff;color:var(--navy)}
+.preview-wrap{display:flex;flex-direction:column;align-items:center}
+.preview-title{font-size:20px;font-weight:700;color:var(--sub);margin:0 0 12px}
+.preview-box{width:100%;max-width:640px}
+.preview-scale{position:relative;width:100%;aspect-ratio:210/297;background:#fff;box-shadow:0 4px 24px rgba(10,20,80,.18);overflow:hidden}
+.preview-scale .cert{position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* ===== 임명장 (A4 = 595.28 × 841.86pt, 원본 한글 양식 좌표) ===== */
+.cert{width:595.28pt;height:841.86pt;background:#fff;position:relative;color:#000;font-family:var(--cert-font);overflow:hidden}
+.cert .t{position:absolute;white-space:nowrap;line-height:1;font-weight:700}
+.c-no{left:85.04pt;top:150pt;font-size:18pt}
+.c-title{left:0;width:100%;text-align:center;top:198pt;font-size:49pt;font-weight:400!important;letter-spacing:.5em;text-indent:.5em}
+.c-name{left:290.24pt;top:306pt;font-size:30pt}
+.c-body{left:85.04pt;top:396pt;width:425.2pt;font-size:30pt;word-break:keep-all;white-space:normal!important;line-height:45pt!important}
+.c-body .l1{display:flex;justify-content:space-between;white-space:nowrap;letter-spacing:-1pt}
+.c-body #c-role{letter-spacing:-1pt}
+.c-date{left:0;width:100%;text-align:center;top:579pt;font-size:26pt;word-spacing:.35em}
+.c-logo{position:absolute;left:138pt;top:631.26pt;height:62.28pt}
+.cert.long .c-body{font-size:28pt}
+.cert.long .c-logo{left:84pt}
+.c-seal{position:absolute;left:440pt;top:610pt;width:76pt;height:76pt;opacity:.85}
+
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:16px;gap:20px}.panel{padding:20px}}
+@media (max-width:600px){header{padding:14px 16px}header h1{font-size:22px}header p{font-size:16px}.small-btn{padding:0 12px;font-size:17px}.btn{font-size:21px;height:64px}}
+main>section{min-width:0}
+.row input{min-width:0}
+#sheet{position:fixed;inset:0;background:rgba(10,14,40,.92);z-index:50;display:none;flex-direction:column;align-items:center;overflow:auto;padding:16px}
+#sheet.on{display:flex}
+#sheet p{color:#fff;font-size:19px;font-weight:700;text-align:center;margin:8px 0 12px;line-height:1.45}
+#sheet img{width:100%;max-width:480px;background:#fff;-webkit-touch-callout:default;user-select:auto}
+#sheet .sbtns{display:grid;gap:10px;width:100%;max-width:480px;margin-top:14px}
+#sheet .btn{width:100%}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  header,.panel,.preview-title,#sheet{display:none!important}
+  main{display:block;padding:0;margin:0;max-width:none}
+  .preview-box{max-width:none}
+  .preview-scale{box-shadow:none;width:210mm;height:297mm;aspect-ratio:auto}
+  .preview-scale .cert{transform:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="h1">더민주혁신회의 임명장 만들기</h1>
+  <p>칸을 채우고 아래 파란 버튼을 누르면 임명장이 저장돼요.</p>
+</header>
+<main>
+  <section class="panel" aria-label="입력">
+    <div class="field">
+      <label for="g"><span class="step">1</span>우리 광역</label>
+      <select id="g">
+        <option value="">눌러서 고르세요 ▼</option>
+        <option value="서울">서울</option>
+        <option value="부산">부산</option>
+        <option value="대구">대구</option>
+        <option value="인천">인천</option>
+        <option value="광주">광주</option>
+        <option value="대전">대전</option>
+        <option value="울산">울산</option>
+        <option value="세종">세종</option>
+        <option value="경기">경기</option>
+        <option value="강원">강원</option>
+        <option value="충북">충북</option>
+        <option value="충남">충남</option>
+        <option value="전북">전북</option>
+        <option value="전남">전남</option>
+        <option value="경북">경북</option>
+        <option value="경남">경남</option>
+        <option value="제주">제주</option>
+        <option value="전남광주">전남광주</option>
+      </select>
+      <p class="hint">로고·직인·번호가 광역에 맞게 바뀌어요.</p>
+      <p class="errmsg" id="g-err">광역을 골라 주세요.</p>
+    </div>
+    <div class="field">
+      <label for="name"><span class="step">2</span>받는 사람 이름</label>
+      <input id="name" autocomplete="off" placeholder="예: 홍길동">
+      <p class="errmsg" id="name-err">이름을 적어 주세요.</p>
+    </div>
+    <div class="field">
+      <label for="role"><span class="step">3</span>맡는 직책</label>
+      <select id="role">
+        <option value="">눌러서 고르세요 ▼</option>
+        <option value="상임위원">상임위원</option>
+        <option value="특별회원">특별회원</option>
+        <option value="지역대표">지역대표</option>
+      </select>
+      <p class="hint">번호는 직책마다 따로 매겨져요. (지역대표 가 · 특별회원 나 · 상임위원 다)</p>
+      <p class="errmsg" id="role-err">직책을 골라 주세요.</p>
+      <div id="region-box" style="display:none;margin-top:14px">
+        <label for="region" style="font-size:19px">지역 이름</label>
+        <input id="region" autocomplete="off" placeholder="예: 순천시">
+        <p class="hint">"순천시 지역대표로 임명함"처럼 들어가요.</p>
+        <p class="errmsg" id="region-err">지역 이름을 적어 주세요.</p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="date"><span class="step">4</span>날짜</label>
+      <div class="row">
+        <input id="date" type="date">
+        <button class="small-btn" id="today" type="button">오늘로</button>
+      </div>
+      <p class="hint">처음엔 오늘 날짜예요. 다른 날로 바꿔도 돼요.</p>
+    </div>
+    <div class="field">
+      <label for="no"><span class="step">5</span>번호 <span style="font-weight:500;color:var(--sub);font-size:18px">(안 적어도 돼요)</span></label>
+      <input id="no" autocomplete="off" inputmode="numeric" placeholder="비워 두면 자동">
+      <p class="hint" id="no-hint">비워 두면 저장할 때 번호가 자동으로 들어가요.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-main" id="save" type="button">PDF로 저장하기</button>
+      <button class="btn btn-sub" id="png" type="button">그림(이미지)으로 저장하기</button>
+      <button class="btn btn-sub" id="print" type="button">바로 인쇄하기</button>
+      <button class="btn btn-reset" id="reset" type="button">다음 사람 새로 만들기</button>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="preview-wrap" aria-label="미리보기">
+    <p class="preview-title">미리보기 (이대로 나와요)</p>
+    <div class="preview-box">
+      <div class="preview-scale" id="scaleBox">
+        <div class="cert" id="cert">
+          <div class="t c-no" id="c-no">제2026-00-00호</div>
+          <div class="t c-title">임명장</div>
+          <div class="t c-name" id="c-name">성명 : </div>
+          <div class="t c-body"><span class="l1"><span>위</span><span>사람을</span><span id="c-org">더민주○○혁신회의</span></span><span id="c-role"></span></div>
+          <div class="t c-date" id="c-date"></div>
+          <img class="c-logo" id="c-logo" alt="" style="visibility:hidden">
+          <img class="c-seal" id="c-seal" alt="직인" style="visibility:hidden">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="sheet" role="dialog" aria-label="휴대폰 저장">
+  <p id="sheet-msg"></p>
+  <img id="sheet-img" alt="임명장">
+  <div class="sbtns">
+    <button class="btn btn-main" id="sheet-share" type="button">사진·파일로 저장(공유)하기</button>
+    <a class="btn btn-sub" id="sheet-dl" style="display:flex;align-items:center;justify-content:center;text-decoration:none">파일로 내려받기</a>
+    <button class="btn btn-reset" id="sheet-close" type="button" style="color:#fff;border-color:#fff">닫기</button>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var API = 'https://script.google.com/macros/s/AKfycbyrH62IxhxGfiA20Bk-FktdFat-ZjVWgChf1h7pNw48DdcOkjJXEpMOh_g0asuG6s_h/exec';
+  var $ = function(id){ return document.getElementById(id); };
+  var gEl=$('g'), nameEl=$('name'), roleEl=$('role'), dateEl=$('date'), noEl=$('no'), regionEl=$('region');
+  var issued = null; // 자동으로 받은 번호 {k, text}
+  var peekText = null, peekK = null;
+  var CAT = {'지역대표':'가','특별회원':'나','상임위원':'다'};
+  var CODE = {"서울": "seoul", "부산": "busan", "대구": "daegu", "인천": "incheon", "광주": "gwangju", "대전": "daejeon", "울산": "ulsan", "세종": "sejong", "경기": "gyeonggi", "강원": "gangwon", "충북": "chungbuk", "충남": "chungnam", "전북": "jeonbuk", "전남": "jeonnam", "경북": "gyeongbuk", "경남": "gyeongnam", "제주": "jeju", "전남광주": "jeonnamgwangju"}; // 광역 → 그림 파일 이름
+  function G(){ return gEl.value; }
+  function gq(){ return 'g='+encodeURIComponent(G())+'&'; }
+  function setRegion(){
+    var g=G(), long=g.length>2;
+    $('cert').classList.toggle('long', long);
+    $('c-org').textContent = '더민주'+(g||'○○')+'혁신회의';
+    $('h1').textContent = '더민주'+g+'혁신회의 임명장 만들기';
+    document.title = (g ? g+' ' : '')+'혁신회의 임명장';
+    ['logo','seal'].forEach(function(t){
+      var im=$('c-'+t);
+      if (g){ im.src='img/'+t+'/'+CODE[g]+'.png'; im.style.visibility=''; }
+      else { im.removeAttribute('src'); im.style.visibility='hidden'; }
+    });
+    try { if (g) localStorage.setItem('hs-g', g); } catch(e){}
+  }
+  function imgsReady(){
+    return Promise.all(['c-logo','c-seal'].map(function(id){
+      var im=$(id); return im.complete ? Promise.resolve() : new Promise(function(r){ im.onload=im.onerror=r; });
+    }));
+  }
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function yr(){ return (dateEl.value||todayStr()).slice(0,4); }
+  function cat(){ return CAT[roleEl.value] || ''; }
+  function isRegion(){ return roleEl.value==='지역대표'; }
+  // 임명장에 들어갈 직책 글자 (지역대표면 앞에 지역 이름)
+  function roleText(){ var r=roleEl.value; return isRegion() && regionEl.value.trim() ? regionEl.value.trim()+' '+r : r; }
+  function k(){ return G()+'|'+yr()+'|'+cat(); }
+
+  // 받침 있으면 "으로", 없거나 ㄹ받침이면 "로"
+  function ro(word){
+    var c = word.trim().slice(-1); var code = c.charCodeAt(0);
+    if (code>=0xAC00 && code<=0xD7A3){ var jong=(code-0xAC00)%28; return (jong===0||jong===8)?'로':'으로'; }
+    if (/[0-9]/.test(c)) return '으로';
+    return '로';
+  }
+  function spaced(name){ name=name.replace(/\s+/g,''); return name.length<=4 ? name.split('').join(' ') : name; }
+
+  function manualNo(){
+    var v = noEl.value.trim().replace(/^제\s*/,'').replace(/\s*호$/,'');
+    return v ? '제'+v+'호' : '';
+  }
+
+  function render(){
+    var name=nameEl.value.trim(), role=roleText();
+    $('c-name').textContent = '성명 : ' + (name ? spaced(name) : '');
+    $('c-role').textContent = role ? (isRegion() && !regionEl.value.trim() ? '○○ ' : '') + role + ro(role) + ' 임명함' : '○○○으로 임명함';
+    $('region-box').style.display = isRegion() ? 'block' : 'none';
+    var d = (dateEl.value||todayStr()).split('-');
+    $('c-date').textContent = d[0]+'년 '+pad(+d[1])+'월 '+pad(+d[2])+'일';
+    var m = manualNo();
+    if (m) { $('c-no').textContent = m; $('no-hint').innerHTML='적은 번호로 들어가요.'; }
+    else if (issued && issued.k===k()) { $('c-no').textContent = issued.text; }
+    else if (!cat()) { $('c-no').textContent = '제'+yr()+'-○-○○호'; $('no-hint').innerHTML='직책을 고르면 다음 번호가 여기 나와요.'; }
+    else if (peekText && peekK===k()) { $('c-no').textContent = peekText; $('no-hint').innerHTML='비워 두면 <b>'+peekText+'</b>가 들어갈 예정이에요.'; }
+    else { $('c-no').textContent = '제'+yr()+'-'+cat()+'-○○호'; $('no-hint').innerHTML='비워 두면 저장할 때 번호가 자동으로 들어가요.'; }
+  }
+
+  function peek(){
+    if (!cat() || !G()) return;
+    var want = k();
+    fetch(API+'?'+gq()+'cat='+encodeURIComponent(cat())+'&y='+yr()).then(function(r){return r.json();}).then(function(j){
+      if (j.ok && want===k()){ peekText=j.no; peekK=want; render(); }
+    }).catch(function(){});
+  }
+
+  function status(kind, msg){ var s=$('status'); s.className='on '+kind; s.textContent=msg; }
+
+  function check(){
+    var ok=true;
+    [['g','g-err'],['name','name-err'],['role','role-err']].concat(isRegion()?[['region','region-err']]:[]).forEach(function(p){
+      var bad = !$(p[0]).value.trim();
+      $(p[0]).classList.toggle('bad',bad); $(p[1]).classList.toggle('on',bad);
+      if (bad && ok){ $(p[0]).focus(); ok=false; }
+    });
+    return ok;
+  }
+
+  // 번호 정하기: 적은 번호 > 이미 받은 번호 > 저장소에서 새로 받기
+  var loggedKey = null;
+  function logManual(no){
+    var key = [no, nameEl.value.trim(), roleText(), dateEl.value].join('|');
+    if (key===loggedKey) return; loggedKey = key;
+    fetch(API+'?'+gq()+'action=log&no='+encodeURIComponent(no)+'&name='+encodeURIComponent(nameEl.value.trim())+'&role='+encodeURIComponent(roleText())+'&date='+encodeURIComponent(dateEl.value||todayStr())).catch(function(){});
+  }
+  function ensureNumber(){
+    if (manualNo() && noEl.dataset.auto!=='1'){ logManual(manualNo()); return Promise.resolve(manualNo()); }
+    if (manualNo()) return Promise.resolve(manualNo());
+    if (issued && issued.k===k()) return Promise.resolve(issued.text);
+    status('wait','번호를 받아 오는 중이에요…');
+    var want=k();
+    var q = API+'?'+gq()+'action=next&cat='+encodeURIComponent(cat())+'&y='+yr()+'&name='+encodeURIComponent(nameEl.value.trim())+'&role='+encodeURIComponent(roleText())+'&date='+encodeURIComponent(dateEl.value||todayStr());
+    return fetch(q).then(function(r){return r.json();}).then(function(j){
+      if (!j.ok) throw new Error('번호');
+      issued = {k:want, text:j.no};
+      noEl.value = issued.text; noEl.dataset.auto = '1';
+      peekText = null; peekK = null;
+      render();
+      return issued.text;
+    }).catch(function(){
+      throw new Error('인터넷 연결이 안 돼서 자동 번호를 못 받았어요. 5번 칸에 번호를 직접 적고 다시 눌러 주세요.');
+    });
+  }
+
+  function busy(on){ ['save','png','print','reset'].forEach(function(id){ $(id).disabled=on; }); }
+
+  var UA = navigator.userAgent || '';
+  var MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(UA) || (navigator.maxTouchPoints>1 && /Macintosh/.test(UA));
+  // 카카오톡 안 브라우저는 저장이 막힘 → 휴대폰 기본 브라우저로 열기
+  if (/KAKAOTALK/i.test(UA) && /^https?:/.test(location.href)) {
+    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  }
+  function fontsReady(){
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.race([
+      Promise.all([document.fonts.load("700 30pt ChosunGs"), document.fonts.load("400 49pt ChosunGs")]).then(function(){ return document.fonts.ready; }),
+      new Promise(function(r){ setTimeout(r, 8000); })
+    ]).catch(function(){});
+  }
+  function toBlob(canvas, type, q){
+    return new Promise(function(res){ canvas.toBlob(function(b){ res(b); }, type, q); });
+  }
+  var sheetUrl = null;
+  function closeSheet(){ $('sheet').className=''; if (sheetUrl){ URL.revokeObjectURL(sheetUrl); sheetUrl=null; } }
+  $('sheet-close').addEventListener('click', closeSheet);
+  function mobileSave(canvas, kind, fname){
+    var pngP = toBlob(canvas,'image/png');
+    var fileP = kind==='pdf' ? Promise.resolve(makePdf(canvas).output('blob')) : pngP;
+    return Promise.all([pngP, fileP]).then(function(r){
+      var png=r[0], blob=r[1];
+      var file = null;
+      try { file = new File([blob], fname, {type: kind==='pdf'?'application/pdf':'image/png'}); } catch(e){}
+      var canShare = !!(file && navigator.canShare && navigator.canShare({files:[file]}));
+      if (sheetUrl) URL.revokeObjectURL(sheetUrl);
+      sheetUrl = URL.createObjectURL(blob);
+      $('sheet-img').src = URL.createObjectURL(png);
+      $('sheet-dl').href = sheetUrl; $('sheet-dl').download = fname;
+      $('sheet-dl').textContent = kind==='pdf' ? 'PDF 파일로 내려받기' : '그림 파일로 내려받기';
+      $('sheet-share').style.display = canShare ? '' : 'none';
+      $('sheet-share').onclick = function(){
+        navigator.share({files:[file], title: fname}).catch(function(){});
+      };
+      $('sheet-msg').innerHTML = canShare
+        ? '파란 버튼을 누른 뒤 <b style="color:#ffd84d">"이미지 저장"</b>이나 <b style="color:#ffd84d">"파일에 저장"</b>을 고르세요.<br>또는 아래 임명장을 <b style="color:#ffd84d">손가락으로 길게 눌러</b> 저장해도 돼요.'
+        : '아래 임명장을 <b style="color:#ffd84d">손가락으로 길게 눌러</b><br>"이미지 저장"(사진에 저장)을 고르세요.';
+      $('sheet').className='on'; $('sheet').scrollTop=0;
+      return canShare;
+    });
+  }
+  function makePdf(canvas){
+    var pdf = new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    pdf.addImage(canvas.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297);
+    return pdf;
+  }
+
+  function makeCanvas(){
+    var src=$('cert'), clone=src.cloneNode(true);
+    clone.style.transform='none'; clone.style.position='fixed'; clone.style.left='-10000px'; clone.style.top='0';
+    document.body.appendChild(clone);
+    return Promise.all([fontsReady(), imgsReady()]).then(function(){ return html2canvas(clone,{scale:MOBILE?2.5:3,backgroundColor:'#ffffff',useCORS:true}).then(function(c){ document.body.removeChild(clone); return c; },
+      function(e){ document.body.removeChild(clone); throw e; }); });
+  }
+  function fileBase(no){ return '임명장_'+nameEl.value.trim()+'_'+no.replace(/^제|호$/g,''); }
+  function saveAs(kind){
+    if (!check()) return;
+    busy(true);
+    ensureNumber().then(function(no){
+      status('wait', (kind==='pdf'?'PDF':'그림')+'를 만드는 중이에요… 잠시만 기다려 주세요.');
+      return makeCanvas().then(function(canvas){
+        var fname;
+        if (MOBILE){
+          fname = fileBase(no)+(kind==='pdf'?'.pdf':'.png');
+          return mobileSave(canvas, kind, fname).then(function(){ status('ok','임명장이 만들어졌어요. 열린 화면에서 저장하세요.'); });
+        }
+        if (kind==='pdf'){
+          fname = fileBase(no)+'.pdf'; makePdf(canvas).save(fname);
+        } else {
+          fname = fileBase(no)+'.png';
+          var a=document.createElement('a'); a.download=fname; a.href=canvas.toDataURL('image/png');
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        }
+        status('ok','저장했어요! "다운로드" 폴더에서 "'+fname+'" 파일을 찾으세요.');
+      });
+    }).catch(function(e){ status('err', e.message || '저장 중 문제가 생겼어요. 다시 눌러 주세요.'); })
+      .then(function(){ busy(false); });
+  }
+  $('save').addEventListener('click', function(){ saveAs('pdf'); });
+  $('png').addEventListener('click', function(){ saveAs('png'); });
+
+  $('print').addEventListener('click', function(){
+    if (!check()) return;
+    busy(true);
+    ensureNumber().then(function(){
+      status('ok','인쇄 창이 열려요. 종이는 A4, "실제 크기(100%)"로 인쇄하세요.');
+      setTimeout(function(){ window.print(); }, 200);
+    }).catch(function(e){ status('err', e.message); })
+      .then(function(){ busy(false); });
+  });
+
+  $('reset').addEventListener('click', function(){
+    nameEl.value=''; roleEl.value=''; regionEl.value=''; noEl.value=''; delete noEl.dataset.auto; issued=null;
+    ['name','role','region'].forEach(function(id){ $(id).classList.remove('bad'); $(id+'-err').classList.remove('on'); });
+    $('status').className=''; render(); peek(); nameEl.focus();
+  });
+
+  // 사람·직책·날짜를 바꾸면 자동으로 받은 번호는 비움(다음 사람이 같은 번호 쓰지 않게)
+  function changed(){
+    if (noEl.dataset.auto==='1'){ noEl.value=''; delete noEl.dataset.auto; issued=null; }
+    $('status').className='';
+    render();
+  }
+  gEl.addEventListener('change', function(){ gEl.classList.remove('bad'); $('g-err').classList.remove('on'); setRegion(); changed(); peek(); });
+  nameEl.addEventListener('input', changed);
+  roleEl.addEventListener('change', function(){ changed(); peek(); if (isRegion()) regionEl.focus(); });
+  regionEl.addEventListener('input', function(){ regionEl.classList.remove('bad'); $('region-err').classList.remove('on'); changed(); });
+  dateEl.addEventListener('change', function(){ changed(); peek(); });
+  noEl.addEventListener('input', function(){ delete noEl.dataset.auto; issued=null; render(); });
+  $('today').addEventListener('click', function(){ dateEl.value=todayStr(); changed(); peek(); });
+
+  // 미리보기 크기 맞추기
+  function fit(){ var box=$('scaleBox'); var w=box.clientWidth; $('cert').style.transform='scale('+(w/(595.28*96/72))+')'; }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe($('scaleBox'));
+
+  // 주소 끝 ?r=서울 이면 그 광역으로, 아니면 이 기기에서 지난번 고른 광역
+  var want = '';
+  try { want = new URLSearchParams(location.search).get('r') || ''; } catch(e){}
+  if (!CODE[want]) { for (var kk in CODE) if (CODE[kk]===want) want=kk; }
+  if (!CODE[want]) { try { want = localStorage.getItem('hs-g') || ''; } catch(e){} }
+  if (CODE[want]) gEl.value = want;
+  setRegion();
+  dateEl.value = todayStr();
+  render(); fit(); peek();
+})();
+</script>
+</body>
+</html>
