@@ -135,11 +135,13 @@ main>section{min-width:0}
       <label for="role"><span class="step">3</span>맡는 직책</label>
       <select id="role">
         <option value="">눌러서 고르세요 ▼</option>
+        <option value="상임대표">상임대표</option>
+        <option value="공동대표">공동대표</option>
         <option value="상임위원">상임위원</option>
         <option value="특별회원">특별회원</option>
         <option value="지역대표">지역대표</option>
       </select>
-      <p class="hint">번호는 직책마다 따로 매겨져요. (지역대표 가 · 특별회원 나 · 상임위원 다)</p>
+      <p class="hint">번호는 직책마다 따로 매겨져요. (지역대표 가 · 특별회원 나 · 상임위원 다 · 상임대표 라 · 공동대표 마)</p>
       <p class="errmsg" id="role-err">직책을 골라 주세요.</p>
       <div id="region-box" style="display:none;margin-top:14px">
         <label for="region" style="font-size:19px">지역 이름</label>
@@ -206,7 +208,7 @@ main>section{min-width:0}
   var gEl=$('g'), nameEl=$('name'), roleEl=$('role'), dateEl=$('date'), noEl=$('no'), regionEl=$('region');
   var issued = null; // 자동으로 받은 번호 {k, text}
   var peekText = null, peekK = null;
-  var CAT = {'지역대표':'가','특별회원':'나','상임위원':'다'};
+  var CAT = {'지역대표':'가','특별회원':'나','상임위원':'다','상임대표':'라','공동대표':'마'};
   var CODE = {"서울": "seoul", "부산": "busan", "대구": "daegu", "인천": "incheon", "광주": "gwangju", "대전": "daejeon", "울산": "ulsan", "세종": "sejong", "경기": "gyeonggi", "강원": "gangwon", "충북": "chungbuk", "충남": "chungnam", "전북": "jeonbuk", "전남": "jeonnam", "경북": "gyeongbuk", "경남": "gyeongnam", "제주": "jeju", "전남광주": "jeonnamgwangju"}; // 광역 → 그림 파일 이름
   function G(){ return gEl.value; }
   function gq(){ return 'g='+encodeURIComponent(G())+'&'; }
