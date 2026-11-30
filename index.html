@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>혁신회의 임명장</title>
+<title>더민주혁신회의 임명장 중앙시스템</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -95,7 +95,7 @@ main>section{min-width:0}
 </head>
 <body>
 <header>
-  <h1 id="h1">더민주혁신회의 임명장 만들기</h1>
+  <h1 id="h1">더민주혁신회의 임명장 중앙시스템</h1>
   <p>칸을 채우고 아래 파란 버튼을 누르면 임명장이 저장돼요.</p>
 </header>
 <main>
@@ -216,8 +216,6 @@ main>section{min-width:0}
     var g=G(), long=g.length>2;
     $('cert').classList.toggle('long', long);
     $('c-org').textContent = '더민주'+(g||'○○')+'혁신회의';
-    $('h1').textContent = '더민주'+g+'혁신회의 임명장 만들기';
-    document.title = (g ? g+' ' : '')+'혁신회의 임명장';
     ['logo','seal'].forEach(function(t){
       var im=$('c-'+t);
       if (g){ im.src='img/'+t+'/'+CODE[g]+'.png'; im.style.visibility=''; }
