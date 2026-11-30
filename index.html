@@ -108,7 +108,6 @@ main>section{min-width:0}
         <option value="부산">부산</option>
         <option value="대구">대구</option>
         <option value="인천">인천</option>
-        <option value="광주">광주</option>
         <option value="대전">대전</option>
         <option value="울산">울산</option>
         <option value="세종">세종</option>
@@ -117,7 +116,6 @@ main>section{min-width:0}
         <option value="충북">충북</option>
         <option value="충남">충남</option>
         <option value="전북">전북</option>
-        <option value="전남">전남</option>
         <option value="경북">경북</option>
         <option value="경남">경남</option>
         <option value="제주">제주</option>
@@ -209,7 +207,7 @@ main>section{min-width:0}
   var issued = null; // 자동으로 받은 번호 {k, text}
   var peekText = null, peekK = null;
   var CAT = {'지역대표':'가','특별회원':'나','상임위원':'다','상임대표':'라','공동대표':'마'};
-  var CODE = {"서울": "seoul", "부산": "busan", "대구": "daegu", "인천": "incheon", "광주": "gwangju", "대전": "daejeon", "울산": "ulsan", "세종": "sejong", "경기": "gyeonggi", "강원": "gangwon", "충북": "chungbuk", "충남": "chungnam", "전북": "jeonbuk", "전남": "jeonnam", "경북": "gyeongbuk", "경남": "gyeongnam", "제주": "jeju", "전남광주": "jeonnamgwangju"}; // 광역 → 그림 파일 이름
+  var CODE = {"서울": "seoul", "부산": "busan", "대구": "daegu", "인천": "incheon", "대전": "daejeon", "울산": "ulsan", "세종": "sejong", "경기": "gyeonggi", "강원": "gangwon", "충북": "chungbuk", "충남": "chungnam", "전북": "jeonbuk", "경북": "gyeongbuk", "경남": "gyeongnam", "제주": "jeju", "전남광주": "jeonnamgwangju"}; // 광역 → 그림 파일 이름
   function G(){ return gEl.value; }
   function gq(){ return 'g='+encodeURIComponent(G())+'&'; }
   function setRegion(){
@@ -438,6 +436,8 @@ main>section{min-width:0}
   try { want = new URLSearchParams(location.search).get('r') || ''; } catch(e){}
   if (!CODE[want]) { for (var kk in CODE) if (CODE[kk]===want) want=kk; }
   if (!CODE[want]) { try { want = localStorage.getItem('hs-g') || ''; } catch(e){} }
+  var OLD={'광주':'전남광주','전남':'전남광주','gwangju':'전남광주','jeonnam':'전남광주'}; // 예전 광주·전남 → 합친 전남광주
+  if (OLD[want]) want=OLD[want];
   if (CODE[want]) gEl.value = want;
   setRegion();
   dateEl.value = todayStr();
