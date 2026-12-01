@@ -70,6 +70,7 @@ main{display:grid;grid-template-columns:minmax(360px,460px) 1fr;gap:28px;max-wid
 .c-logo{position:absolute;left:138pt;top:631.26pt;height:62.28pt}
 .cert.long .c-body{font-size:28pt}
 .cert.long .c-logo{left:84pt}
+.cert.nat .c-logo{left:138pt}
 .c-seal{position:absolute;left:440pt;top:610pt;width:76pt;height:76pt;opacity:.85}
 
 @media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:16px;gap:20px}.panel{padding:20px}}
@@ -209,16 +210,18 @@ main>section{min-width:0}
   var issued = null; // 자동으로 받은 번호 {k, text}
   var peekText = null, peekK = null;
   var CAT = {'지역대표':'가','특별회원':'나','상임위원':'다','상임대표':'라','공동대표':'마','사무처장':'바','정책위원장':'사'};
+  var NATIONAL = {'상임대표':1,'공동대표':1}; // 이 직책은 하단 로고·직인을 전국 것으로
   var CODE = {"서울": "seoul", "부산": "busan", "대구": "daegu", "인천": "incheon", "대전": "daejeon", "울산": "ulsan", "세종": "sejong", "경기": "gyeonggi", "강원": "gangwon", "충북": "chungbuk", "충남": "chungnam", "전북": "jeonbuk", "경북": "gyeongbuk", "경남": "gyeongnam", "제주": "jeju", "전남광주": "jeonnamgwangju"}; // 광역 → 그림 파일 이름
   function G(){ return gEl.value; }
   function gq(){ return 'g='+encodeURIComponent(G())+'&'; }
   function setRegion(){
     var g=G(), long=g.length>2;
     $('cert').classList.toggle('long', long);
+    $('cert').classList.toggle('nat', !!NATIONAL[roleEl.value]);
     $('c-org').textContent = '더민주'+(g||'○○')+'혁신회의';
     ['logo','seal'].forEach(function(t){
       var im=$('c-'+t);
-      if (g){ im.src='img/'+t+'/'+CODE[g]+'.png'; im.style.visibility=''; }
+      if (g){ var f='img/'+t+'/'+(NATIONAL[roleEl.value]?'national':CODE[g])+'.png'; if (im.getAttribute('src')!==f) im.src=f; im.style.visibility=''; }
       else { im.removeAttribute('src'); im.style.visibility='hidden'; }
     });
     try { if (g) localStorage.setItem('hs-g', g); } catch(e){}
@@ -422,7 +425,7 @@ main>section{min-width:0}
   }
   gEl.addEventListener('change', function(){ gEl.classList.remove('bad'); $('g-err').classList.remove('on'); setRegion(); changed(); peek(); });
   nameEl.addEventListener('input', changed);
-  roleEl.addEventListener('change', function(){ changed(); peek(); if (isRegion()) regionEl.focus(); });
+  roleEl.addEventListener('change', function(){ setRegion(); changed(); peek(); if (isRegion()) regionEl.focus(); });
   regionEl.addEventListener('input', function(){ regionEl.classList.remove('bad'); $('region-err').classList.remove('on'); changed(); });
   dateEl.addEventListener('change', function(){ changed(); peek(); });
   noEl.addEventListener('input', function(){ delete noEl.dataset.auto; issued=null; render(); });
